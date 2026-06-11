@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: #000;
+      font-family: system-ui, sans-serif;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%; height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('static/img/avatar_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(1) brightness(0.85);
+    }
+
+@keyframes huecycle {
+      0%   { background: hsl(0,   100%, 65%); }
+      16%  { background: hsl(60,  100%, 60%); }
+      33%  { background: hsl(140, 100%, 60%); }
+      50%  { background: hsl(200, 100%, 65%); }
+      66%  { background: hsl(270, 100%, 70%); }
+      83%  { background: hsl(320, 100%, 65%); }
+      100% { background: hsl(360, 100%, 65%); }
+    }
+
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,0.6) 100%);
+      pointer-events: none;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      z-index: 10;
+      width: 280px;
+      height: 280px;
+    }
+
+    .border-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #ff4ecd, #2dffe0, #ffb347, #7b61ff, #ff4ecd
+      );
+      animation: spin 3s linear infinite;
+      z-index: 0;
+    }
+
+    .border-ring::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: #000;
+    }
+
+    .border-ring-outer {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 180deg,
+        #7b61ff, #ff4ecd, #2dffe0, #ffb347, #7b61ff
+      );
+      animation: spin-reverse 5s linear infinite;
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spin-reverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    .avatar-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .avatar-inner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .avatar-inner .avatar-bg {
+      z-index: 1;
+      filter: grayscale(1) brightness(0.85);
+    }
+
+    .avatar-inner .avatar-color {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      mix-blend-mode: color;
+      animation: huecycle 8s linear infinite;
+      opacity: 0.7;
+    }
+
+    .avatar-inner .avatar-front {
+      z-index: 3;
+    }
+
+    .email {
+      position: absolute;
+      z-index: 10;
+      bottom: calc(50% - 200px);
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.85);
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      font-family: 'Courier New', monospace;
+      text-shadow: 0 0 12px rgba(255,255,255,0.3);
+      white-space: nowrap;
+    }
+
+    .glow-pulse {
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #ff4ecd44, #2dffe044, #ffb34744, #7b61ff44, #ff4ecd44
+      );
+      filter: blur(16px);
+      animation: spin 3s linear infinite, pulse 4s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes pulse {
+      from { opacity: 0.5; transform: scale(0.95) rotate(0deg); }
+      to   { opacity: 1;   transform: scale(1.08) rotate(360deg); }
+    }
+
+    .ball {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: auto;
+      cursor: pointer;
+      opacity: 0.7;
+      z-index: 5;
+      padding: 14px;
+      background-clip: content-box;
+      box-sizing: content-box;
+    }
+
+    @keyframes ball-pop {
+      0%   { transform: scale(1); opacity: 0.7; }
+      40%  { transform: scale(2.2); opacity: 1; }
+      70%  { transform: scale(0.6); opacity: 0.8; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="bg"></div>
+<div class="bg-overlay"></div>
+
+    <div class="avatar-wrap">
+      <div class="glow-pulse"></div>
+      <div class="border-ring-outer"></div>
+      <div class="border-ring"></div>
+      <div class="avatar-inner">
+        <img class="avatar-bg" src="static/img/avatar_bg.jpg" alt="" />
+        <div class="avatar-color"></div>
+        <img class="avatar-front" src="static/img/avatar_front.png" alt="Profile photo" />
+      </div>
+    </div>
+
+    <p class="email">adam@pyrah.dev</p>
+  </div>
+
+  <script>
+    const colors = ['#ff4ecd','#2dffe0','#ffb347','#7b61ff'];
+    const mouse = { x: -9999, y: -9999 };
+    document.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    const orbs = [];
+
+    function tick() {
+      const W = window.innerWidth;
+      for (let i = orbs.length - 1; i >= 0; i--) {
+        const o = orbs[i];
+        if (o.popped) continue;
+
+        const cx = o.x + o.size / 2;
+        const cy = o.y + o.size / 2;
+        const dist = Math.hypot(cx - mouse.x, cy - mouse.y);
+        const influence = Math.max(0, 1 - dist / 260);
+        const speed = o.baseSpeed * (1 - influence * 0.92);
+        const glow = 1 + influence * 3;
+        const op = o.baseOpacity + influence * 0.4;
+        o.el.style.opacity = Math.min(op, 1);
+        o.el.style.boxShadow = `0 0 ${o.size*1.2*glow}px ${o.size*0.6*glow}px ${o.color}${Math.round(55 + influence*100).toString(16)}, 0 0 ${o.size*2.5*glow}px ${o.color}${Math.round(22 + influence*80).toString(16)}`;
+
+        o.x += o.dir * speed;
+        o.y += o.dy * speed;
+        o.el.style.left = o.x + 'px';
+        o.el.style.top = o.y + 'px';
+
+        const H = window.innerHeight;
+        if ((o.dir > 0 && o.x > W + 80) || (o.dir < 0 && o.x < -80) || o.y > H + 80 || o.y < -80) {
+          o.el.remove();
+          orbs.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    function spawnOrb() {
+      const el = document.createElement('div');
+      el.className = 'ball';
+
+      const size = 4 + Math.random() * 10;
+      const goRight = Math.random() > 0.5;
+      const top = 5 + Math.random() * 90;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const opacity = 0.35 + Math.random() * 0.45;
+      const startX = goRight ? -size - 10 : window.innerWidth + 10;
+      const baseSpeed = 1.2 + Math.random() * 1.8;
+
+      el.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${startX}px; top:${top}vh;
+        background: radial-gradient(circle, ${color}66 0%, ${color}22 45%, transparent 72%);
+        box-shadow: 0 0 ${size*2}px ${size}px ${color}33, 0 0 ${size*4}px ${size*1.5}px ${color}18;
+        opacity:${opacity};
+      `;
+
+      const dy = (Math.random() - 0.5) * 0.8;
+      const o = { el, x: startX, y: (top / 100) * window.innerHeight, size, dir: goRight ? 1 : -1, dy, baseSpeed, color, baseOpacity: opacity, popped: false };
+      orbs.push(o);
+
+      el.addEventListener('click', () => {
+        o.popped = true;
+        el.style.animation = 'ball-pop 0.5s ease-out forwards';
+        el.addEventListener('animationend', () => { el.remove(); orbs.splice(orbs.indexOf(o), 1); }, { once: true });
+      });
+
+      document.body.appendChild(el);
+
+      setTimeout(spawnOrb, 1200 + Math.random() * 4000);
+    }
+
+    setTimeout(spawnOrb, 600);
+  </script>
+</body>
+</html>
